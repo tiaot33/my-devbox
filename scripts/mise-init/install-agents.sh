@@ -322,7 +322,7 @@ for id in "${SELECTED_IDS[@]}"; do
   case "$kind" in
     mise)
       if install_mise_agent "$name" "$src" && { prepare_user_env; agent_on_path "$bins"; }; then
-        ok "$name 已交给 mise（mise use -g $src）"
+        ok "$name 已交给 mise（mise use -g ${src}）"
       else
         warn "$name: mise use -g $src 失败，或未检测到命令 $bins"
         FAILED=$((FAILED + 1))

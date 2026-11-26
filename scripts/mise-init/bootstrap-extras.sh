@@ -32,7 +32,7 @@ if [ -f "$OLD_ATUIN_CFG" ] && [ ! -L "$OLD_ATUIN_CFG" ]; then
     rmdir "$HOME/.config/atuin" 2>/dev/null || true
     ok "已清理未改动的旧版 ~/.config/atuin/config.toml"
   else
-    warn "检测到自定义过的 $OLD_ATUIN_CFG；Atuin 现优先读取 ~/.atuin/config.toml，请检查并手动迁移自定义项"
+    warn "检测到自定义过的 ${OLD_ATUIN_CFG}；Atuin 现优先读取 ~/.atuin/config.toml，请检查并手动迁移自定义项"
   fi
 fi
 

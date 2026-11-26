@@ -112,7 +112,7 @@ fi
 OS_KERNEL="$(uname -s)"
 case "$OS_KERNEL" in
   Darwin|Linux) ;;
-  *) die "不支持的操作系统: $OS_KERNEL（仅支持 macOS 与 Linux）" ;;
+  *) die "不支持的操作系统: ${OS_KERNEL}（仅支持 macOS 与 Linux）" ;;
 esac
 
 if [ "$OS_KERNEL" = "Darwin" ] && [ "$(id -u)" -eq 0 ]; then
@@ -154,13 +154,13 @@ select_profile
 
 case "$PROFILE" in
   mac-personal|mac-work)
-    [ "$OS_KERNEL" = "Darwin" ] || die "场景 $PROFILE 仅适用于 macOS（当前系统: $OS_KERNEL）"
+    [ "$OS_KERNEL" = "Darwin" ] || die "场景 $PROFILE 仅适用于 macOS（当前系统: ${OS_KERNEL}）"
     ;;
   linux-server)
-    [ "$OS_KERNEL" = "Linux" ] || die "场景 linux-server 仅适用于 Linux（当前系统: $OS_KERNEL）"
+    [ "$OS_KERNEL" = "Linux" ] || die "场景 linux-server 仅适用于 Linux（当前系统: ${OS_KERNEL}）"
     ;;
   *)
-    die "未知场景: $PROFILE（可选: mac-personal, mac-work, linux-server）"
+    die "未知场景: ${PROFILE}（可选: mac-personal, mac-work, linux-server）"
     ;;
 esac
 
