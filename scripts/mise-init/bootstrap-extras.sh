@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # 幂等补充项：
 #   - 通用：创建本机私有 shell 占位与密钥文件 (secrets.sh / local.sh / functions.sh)
-#   - macOS：官方渠道安装桌面应用（ChatGPT / Magpie / VS Code / Obsidian / Figma）与 Mole CLI
+#   - macOS：官方渠道安装桌面应用（ChatGPT / Magpie / VS Code / Obsidian / Figma）
 #   - Linux：安装 ble.sh、ComicShannsMono Nerd Font 与 try
 set -uo pipefail
 
@@ -154,22 +154,7 @@ install_macos_native_apps() {
   local arch app_path appcast_url chatgpt_url vscode_url figma_url obs_ver obs_url tmp_sh
   arch="$(uname -m)"
 
-  log "macOS 官方直装应用与工具检查 (Mole / ChatGPT / Magpie / VS Code / Obsidian / Figma)"
-
-  # 0) mole（官方安装脚本 tw93/mole，装入 ~/.local/bin 免 sudo 并支持 mo update 自更新）
-  if command -v mole >/dev/null 2>&1 || [ -x "$HOME/.local/bin/mole" ]; then
-    ok "mole 已存在 ($(command -v mole 2>/dev/null || printf '%s/.local/bin/mole' "$HOME"))"
-  else
-    tmp_sh="$(mktemp /tmp/mole-install.XXXXXX)"
-    step "mole: 运行官方安装脚本 https://raw.githubusercontent.com/tw93/mole/main/install.sh ..."
-    if download "https://raw.githubusercontent.com/tw93/mole/main/install.sh" "$tmp_sh" &&
-       bash "$tmp_sh" --prefix "$HOME/.local/bin"; then
-      ok "mole 已安装 (~/.local/bin/mole)"
-    else
-      warn "mole 安装失败"
-    fi
-    rm -f "$tmp_sh"
-  fi
+  log "macOS 官方直装应用检查 (ChatGPT / Magpie / VS Code / Obsidian / Figma)"
 
   # 1) ChatGPT.app（OpenAI 官方 Sparkle appcast 最新包）
   if app_path="$(find_macos_app "ChatGPT.app")"; then

@@ -32,5 +32,5 @@
 
 因此现在的分流原则只有一条：**凡是上游提供跨平台静态/预编译二进制的用户态工具，一律进 `00-base.toml` 的 `[tools]`**；系统包管理器只做 `[tools]` 做不到的事：
 
-- **macOS (`brew` / `brew-cask` + 官方直装)**：Homebrew 负责常规桌面应用、字体、QuickLook 插件、与系统耦合的工具（如 `git-lfs`），以及上游不提供 `darwin/arm64` 预编译二进制的 CLI（`btop`、`eza`）；而自带自更新机制或不在 Cask 源中的软件（`mole`、`ChatGPT.app`、`magpie`、`Visual Studio Code`、`Obsidian`、`Figma`）则在缺失时走官方脚本/安装包直装一次，避免 `brew upgrade` 与软件自更新互相覆盖。
+- **macOS (`brew` / `brew-cask` + 官方直装)**：Homebrew 负责常规桌面应用、字体、QuickLook 插件、与系统耦合的工具（如 `git-lfs`），以及上游不提供 `darwin/arm64` 预编译二进制的 CLI（`btop`、`eza`）；而自带自更新机制或不在 Cask 源中的软件（`ChatGPT.app`、`magpie`、`Visual Studio Code`、`Obsidian`、`Figma`）则在缺失时走官方脚本/安装包直装一次，避免 `brew upgrade` 与软件自更新互相覆盖。
 - **Linux (`apt`)**：只负责 C 编译工具链、系统库头文件（`libssl-dev` 等，供原生扩展编译）、基础网络排障命令以及系统级守护服务（如 `unattended-upgrades`），绝不用旧版 APT 源去装需要紧跟上游版本的现代开发工具。

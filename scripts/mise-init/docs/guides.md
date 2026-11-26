@@ -71,10 +71,9 @@
 
 - **只装在这台机器上（如 Coding Agents、临时测试工具）**：
   ```bash
-  mise use -g claude codex omp    # 安装并写入被 gitignore 的 ~/.config/mise/config.toml
+  mise use -g claude codex pi     # 安装并写入被 gitignore 的 ~/.config/mise/config.toml
   mise unuse -g claude            # 从本机移除
   ```
-  > 例外：`cursor-agent` 不在 `mise` 注册表中，首次运行 `bash ~/.config/mise/install-agents.sh --agents cursor` 安装，后续用 `cursor-agent update` 升级。
 - **三端所有机器都要用的跨平台 CLI / 语言工具**：编辑 [`conf.d/00-base.toml`](../conf.d/00-base.toml) 的 `[tools]`，提交 Git 后各机器执行 `mise run sync`。
   > 注意：先在 macOS 跑一次 `mise install <tool> --dry-run` 确认上游提供 `darwin/arm64` 预编译包；若仅提供 Linux 包（如 `btop`、`eza`），则 Linux 放 `10-os.linux.toml` 的 `[tools]`，macOS 放 `10-os.mac.toml` 的 `brew:*`。
 - **个人 Mac 与公司 Mac 都要用的桌面应用 / 字体**：加入 [`conf.d/10-os.mac.toml`](../conf.d/10-os.mac.toml) 的 `[bootstrap.packages]`（前缀 `brew-cask:` 或 `brew:`）。

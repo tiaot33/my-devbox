@@ -7,7 +7,7 @@ git_email = { default = "work@company.local", prompt = "公司 Git 邮箱 (user.
 git_https_insteadof_ssh = "false"
 
 [tools]
-"npm:@schpet/linear-cli" = "latest"
+
 
 [bootstrap.packages]
 # 按需添加办公专属 Cask（例如 orbstack / slack / 企业通讯客户端）:

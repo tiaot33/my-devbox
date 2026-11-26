@@ -14,8 +14,6 @@ if [[ -z ${TERM:-} || ${TERM:-} == dumb ]]; then
 fi
 PATH="$HOME/.local/bin:$PATH"
 [ -d "$HOME/.grok/bin" ] && PATH="$PATH:$HOME/.grok/bin"
-[ -d "$HOME/.opencode/bin" ] && PATH="$PATH:$HOME/.opencode/bin"
-[ -d "$HOME/.kimi-code/bin" ] && PATH="$PATH:$HOME/.kimi-code/bin"
 export PATH
 
 if command -v mise >/dev/null 2>&1; then

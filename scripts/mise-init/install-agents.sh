@@ -10,12 +10,8 @@ skip() { printf '  \033[90m— %s (跳过)\033[0m\n' "$*" >&2; }
 
 AGENTS_CATALOG=(
   "pi|Pi|earendil|pi|mise|pi"
-  "omp|Oh My Pi|can1357|omp|mise|omp"
   "claude|Claude Code|Anthropic|claude|mise|claude"
   "codex|Codex CLI|OpenAI|codex|mise|npm:@openai/codex"
-  "kimi|Kimi Code|Moonshot|kimi|mise|kimi"
-  "opencode|OpenCode|Anomaly|opencode|mise|opencode"
-  "cursor|Cursor CLI|Anysphere|cursor-agent|curl|https://cursor.com/install"
   "antigravity-cli|Antigravity CLI|Google|agy|mise|antigravity-cli"
   "grok|Grok Build|xAI|grok|mise|grok"
 )
@@ -35,10 +31,6 @@ usage() {
   --prompt        只询问，选中的 id 打到 stdout
   -h, --help      显示帮助
 EOF
-}
-
-download() {
-  curl --proto '=https' --tlsv1.2 -fsSL --retry 3 --retry-connrefused "$1" -o "$2" && [ -s "$2" ]
 }
 
 catalog_field() {
@@ -68,14 +60,12 @@ agent_on_path() {
   command -v "$bin" >/dev/null 2>&1 && return 0
   [ -x "$HOME/.local/bin/$bin" ] && return 0
   [ -x "$HOME/.grok/bin/$bin" ] && return 0
-  [ -x "$HOME/.opencode/bin/$bin" ] && return 0
-  [ -x "$HOME/.kimi-code/bin/$bin" ] && return 0
   return 1
 }
 
 prepare_user_env() {
   mkdir -p "$HOME/.local/bin" "$HOME/.config/mise/conf.d"
-  export PATH="$HOME/.local/bin:$HOME/.grok/bin:$HOME/.opencode/bin:$HOME/.kimi-code/bin:${HOME}/.local/share/mise/shims:/opt/homebrew/bin:/usr/local/bin:${PATH:-}"
+  export PATH="$HOME/.local/bin:$HOME/.grok/bin:${HOME}/.local/share/mise/shims:/opt/homebrew/bin:/usr/local/bin:${PATH:-}"
   export npm_config_registry="${npm_config_registry:-https://registry.npmmirror.com}"
   export YARN_NPM_REGISTRY_SERVER="${YARN_NPM_REGISTRY_SERVER:-https://registry.npmmirror.com}"
   cd "$HOME" || return 1
@@ -208,25 +198,6 @@ prompt_selection() {
   printf '\n'
 }
 
-install_curl_agent() {
-  local name="$1" url="$2" tmp rc
-  tmp="$(mktemp /tmp/mise-init-agent.XXXXXX)"
-  if ! download "$url" "$tmp"; then
-    rm -f "$tmp"
-    warn "$name: 安装脚本下载失败 ($url)"
-    return 1
-  fi
-  step "$name: 运行官方安装器 ..."
-  if PREFIX="${PREFIX:-$HOME/.local}" bash "$tmp" </dev/null; then
-    rc=0
-  else
-    rc=1
-    warn "$name: 官方安装器返回非零退出码"
-  fi
-  rm -f "$tmp"
-  return "$rc"
-}
-
 install_mise_agent() {
   local name="$1" spec="$2"
   if ! command -v mise >/dev/null 2>&1; then
@@ -354,18 +325,6 @@ for id in "${SELECTED_IDS[@]}"; do
         ok "$name 已交给 mise（mise use -g $src）"
       else
         warn "$name: mise use -g $src 失败，或未检测到命令 $bins"
-        FAILED=$((FAILED + 1))
-      fi
-      ;;
-    curl)
-      if [ "$FORCE" = 0 ] && agent_on_path "$bins"; then
-        ok "$name 已安装（之后用 cursor-agent update）"
-        continue
-      fi
-      if install_curl_agent "$name" "$src" && agent_on_path "$bins"; then
-        ok "$name 已安装（之后用 cursor-agent update）"
-      else
-        warn "$name: 安装后未检测到命令 $bins"
         FAILED=$((FAILED + 1))
       fi
       ;;

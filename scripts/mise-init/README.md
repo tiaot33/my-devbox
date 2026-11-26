@@ -67,7 +67,7 @@ mise run doctor
 - **操作指南（解决具体任务）** → [`docs/guides.md`](./docs/guides.md)
   - 从旧配置迁移（含处理 API Keys）、日常同步与升级、按场景增删软件、新增 Dotfiles 或常驻服务、在公司内网覆盖私有源/代理。
 - **参考手册（查参数与清单）** → [`docs/reference.md`](./docs/reference.md)
-  - `install.sh` / `install-agents.sh` 全部参数与环境变量、9 个预设 Coding Agents ID、镜像源变量、受管文件与预装软件完整对照表。
+  - `install.sh` / `install-agents.sh` 全部参数与环境变量、5 个预设 Coding Agents ID、镜像源变量、受管文件与预装软件完整对照表。
 - **设计说明（了解为什么这么分层）** → [`docs/design.md`](./docs/design.md)
   - 为什么采用 `OS × 角色` 正交分层、为什么把 `config.toml` 加入 `.gitignore`、以及 `[tools]` 与 Homebrew / APT 的边界划分。
 

@@ -10,11 +10,6 @@ minimum_release_age = "0s"
 [settings.npm]
 shell_out = true
 
-# Coding agent 短名映射（方便 `mise use -g omp kimi`）
-[tool_alias]
-omp = "github:can1357/oh-my-pi"
-kimi = "npm:@moonshot-ai/kimi-code"
-
 # 默认模板变量（由 20-role.*.toml 按场景覆盖）
 [vars]
 git_name = "tiaot33"

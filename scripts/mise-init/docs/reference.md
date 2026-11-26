@@ -40,7 +40,7 @@
 | :--- | :--- |
 | `--agents <IDS>` | 安装指定 ID 或菜单编号（逗号/空格分隔，`all`=全部，`none`=不装）；无法识别时以退出码 `2` 退出。 |
 | `--no-agents` | 不安装任何 Coding Agent 并退出。 |
-| `--force` | 向 `mise use -g` 透传 `--force`（对 `cursor` 则强制重跑官方安装脚本）。 |
+| `--force` | 向 `mise use -g` 透传 `--force`。 |
 | `--list` | 向 `stderr` 打印预设目录与当前机器安装状态后退出。 |
 | `--prompt` | 仅交互式询问（或校验 `--agents`），向 `stdout` 输出解析后的 ID 列表，不执行安装。 |
 | `-h, --help` | 打印帮助并退出。 |
@@ -50,14 +50,10 @@
 | 编号 | `id` | 名称 | 可执行命令 | 安装方式 | 实际包名 / 来源 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `1` | `pi` | Pi | `pi` | `mise use -g` | `pi` |
-| `2` | `omp` | Oh My Pi | `omp` | `mise use -g` | `omp`（`[tool_alias]` → `github:can1357/oh-my-pi`） |
-| `3` | `claude` | Claude Code | `claude` | `mise use -g` | `claude` |
-| `4` | `codex` | Codex CLI | `codex` | `mise use -g` | `npm:@openai/codex` |
-| `5` | `kimi` | Kimi Code | `kimi` | `mise use -g` | `kimi`（`[tool_alias]` → `npm:@moonshot-ai/kimi-code`） |
-| `6` | `opencode` | OpenCode | `opencode` | `mise use -g` | `opencode` |
-| `7` | `cursor` | Cursor CLI | `cursor-agent` | 官方安装脚本 | `https://cursor.com/install`（后续用 `cursor-agent update`） |
-| `8` | `antigravity-cli` | Antigravity CLI | `agy` | `mise use -g` | `antigravity-cli` |
-| `9` | `grok` | Grok Build | `grok` | `mise use -g` | `grok` |
+| `2` | `claude` | Claude Code | `claude` | `mise use -g` | `claude` |
+| `3` | `codex` | Codex CLI | `codex` | `mise use -g` | `npm:@openai/codex` |
+| `4` | `antigravity-cli` | Antigravity CLI | `agy` | `mise use -g` | `antigravity-cli` |
+| `5` | `grok` | Grok Build | `grok` | `mise use -g` | `grok` |
 
 ---
 
@@ -67,7 +63,7 @@
 
 | 任务名 | 执行内容 |
 | :--- | :--- |
-| `bootstrap` | 执行 `bootstrap-extras.sh`（被 `mise bootstrap` 的 `task` 阶段自动调用）：创建私有 shell 占位文件；在 macOS 下通过官方渠道按需安装 `mole`、`ChatGPT.app`、`magpie`、`Visual Studio Code`、`Obsidian`、`Figma`；在 Linux 下幂等安装 `ble.sh`、ComicShannsMono Nerd Font 与 `try`。 |
+| `bootstrap` | 执行 `bootstrap-extras.sh`（被 `mise bootstrap` 的 `task` 阶段自动调用）：创建私有 shell 占位文件；在 macOS 下通过官方渠道按需安装 `ChatGPT.app`、`magpie`、`Visual Studio Code`、`Obsidian`、`Figma`；在 Linux 下幂等安装 `ble.sh`、ComicShannsMono Nerd Font 与 `try`。 |
 | `doctor` | 依次运行 `mise doctor` 与 `mise bootstrap status --missing`，任一失败则返回非零退出码。 |
 | `sync` | 若 `~/.config/mise` 指向 Git 仓库则先 `git pull --ff-only`，随后执行 `mise bootstrap --yes --update`。 |
 | `update` | 执行 `mise bootstrap --yes --self-update --update --upgrade`（升级 `mise`、系统包与全局工具）。 |
@@ -162,7 +158,7 @@
 | 层级 | `[tools]`（`mise` 托管） | `[bootstrap.packages]`（系统包 / Cask） | `[bootstrap.services]` |
 | :--- | :--- | :--- | :--- |
 | **`00-base`** | `node` (`lts`), `pnpm`, `yarn`, `typescript`, `tsx`, `eslint`, `prettier`, `ctx7`, `python`, `uv`, `ruff`, `go`, `gopls`, `goimports`, `staticcheck`, `bun`, `deno`, `jq`, `yq`, `xh`, `bat`, `fd`, `ripgrep`, `fzf`, `dust`, `duf`, `delta`, `hunk`, `lazygit`, `gh`, `gibo`, `zoxide`, `atuin`, `neovim`, `direnv`, `shellcheck`, `shfmt`, `fastfetch`, `glow`, `yazi`, `herdr`, `usage` | — | — |
-| **`10-os.mac`** | `opencli` (`npm:@jackwener/opencli`), `opencli-mcp` (`npm:opencli-mcp`) | `brew`: `btop`, `eza`, `git-lfs`, `tree`, `wget`, `adembc/tap/lazyssh`<br>`brew-cask`: `1password-cli`, `dbeaver-community`, `drawio`, `font-comic-shanns-mono-nerd-font`, `font-lxgw-wenkai`, `ghostty`, `iina`, `jetbrains-toolbox`, `maccy`, `markdown-preview`, `mos`, `qlcolorcode`, `qlmarkdown`, `qlstephen`, `quicklook-csv`, `quicklook-pfm`, `quicklook-video`, `quicklookase`, `reqable`, `stats`, `sublime-text`, `typora` | — |
+| **`10-os.mac`** | `opencli` (`npm:@jackwener/opencli`), `opencli-mcp` (`npm:opencli-mcp`) | `brew`: `btop`, `eza`, `git-lfs`, `tree`, `wget`, `adembc/tap/lazyssh`<br>`brew-cask`: `dbeaver-community`, `drawio`, `font-comic-shanns-mono-nerd-font`, `font-lxgw-wenkai`, `ghostty`, `iina`, `jetbrains-toolbox`, `maccy`, `markdown-preview`, `mos`, `quicklook-video`, `reqable`, `stats`, `sublime-text`, `typora` | — |
 | **`10-os.linux`** | `eza`, `btop`, `carapace`, `starship`, `dlv`, `air` | `apt`: 编译链 (`build-essential`, `cmake`, `pkg-config`, `lib*-dev`), 基础与网络排障 (`curl`, `wget`, `git`, `tmux`, `vim`, `htop`, `ncdu`, `rsync`, `iproute2`, `dnsutils`, `strace`, `mtr-tiny`, `ruby`, `unattended-upgrades` 等) | `unattended-upgrades` (`running`, `enabled`) |
 | **`20-role.personal`** | `pypi:frida-tools`, `wails3` (`3.0.0-beta.25`), `npm:defuddle`, `npm:knap` | `brew`: `hf`, `tiger-vnc`, `yt-dlp`<br>`brew-cask`: `android-platform-tools`, `crisp`, `homebrew-app`, `jlcodes99/cockpit-tools/cockpit-tools`, `xcodes-app` | 预留用户服务与 `launchd` 模板 |
 | **`20-role.work`** | `npm:@schpet/linear-cli` | 预留办公 Cask 槽位 | 预留内网代理服务槽位 |
@@ -170,11 +166,10 @@
 
 ### macOS 官方直装清单（`bootstrap-extras.sh`，个人 Mac 与公司 Mac 共用）
 
-仅当目标应用或命令不存在时下载安装，后续升级由各软件内置更新器（如 `mo update`、Sparkle、ShipIt）负责：
+仅当目标应用不存在时下载安装，后续升级由各应用内置更新器（如 Sparkle、ShipIt）负责：
 
 | 软件 | 检测条件 | 官方安装来源 | 附带 CLI (`~/.local/bin/`) |
 | :--- | :--- | :--- | :--- |
-| **Mole** | `mole` 命令或 `~/.local/bin/mole` | 官方脚本 `https://raw.githubusercontent.com/tw93/mole/main/install.sh --prefix ~/.local/bin` | `mole` / `mo` |
 | **ChatGPT** | `ChatGPT.app` | OpenAI 官方 Sparkle `appcast.xml` / `appcast-x64.xml` 最新 ZIP | — |
 | **Magpie** | `magpie.app` | 官方脚本 `https://usemagpie.ai/install.sh`（含 SHA-256 校验） | `magpie` |
 | **Visual Studio Code** | `Visual Studio Code.app` | `https://update.code.visualstudio.com/latest/darwin{-arm64,}/stable` | `code` |

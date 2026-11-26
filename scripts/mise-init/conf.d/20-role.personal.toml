@@ -16,8 +16,6 @@ HF_ENDPOINT = "https://hf-mirror.com"
 "brew:tiger-vnc" = "latest"
 "brew:yt-dlp" = "latest"
 "brew-cask:android-platform-tools" = "latest"
-"brew-cask:crisp" = "latest"
-"brew-cask:homebrew-app" = "latest"
 "brew-cask:jlcodes99/cockpit-tools/cockpit-tools" = "latest"
 "brew-cask:xcodes-app" = "latest"
 

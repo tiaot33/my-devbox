@@ -11,6 +11,9 @@ HOMEBREW_PIP_INDEX_URL = "https://pypi.tuna.tsinghua.edu.cn/simple"
 [tools]
 "npm:@jackwener/opencli" = "latest"
 "npm:opencli-mcp" = "latest"
+"npm:defuddle" = "latest"
+"npm:knap" = "latest"
+"npm:@schpet/linear-cli" = "latest"
 
 [bootstrap.mise_shell_activate]
 zshenv = "shims"
@@ -28,7 +31,8 @@ zshrc = "activate"
 "brew:tree" = "latest"
 "brew:wget" = "latest"
 "brew:adembc/tap/lazyssh" = "latest"
-"brew-cask:1password-cli" = "latest"
+"brew-cask:crisp" = "latest"
+"brew-cask:homebrew-app" = "latest"
 "brew-cask:dbeaver-community" = "latest"
 "brew-cask:drawio" = "latest"
 "brew-cask:font-comic-shanns-mono-nerd-font" = "latest"
@@ -39,13 +43,7 @@ zshrc = "activate"
 "brew-cask:maccy" = "latest"
 "brew-cask:markdown-preview" = "latest"
 "brew-cask:mos" = "latest"
-"brew-cask:qlcolorcode" = "latest"
-"brew-cask:qlmarkdown" = "latest"
-"brew-cask:qlstephen" = "latest"
-"brew-cask:quicklook-csv" = "latest"
-"brew-cask:quicklook-pfm" = "latest"
 "brew-cask:quicklook-video" = "latest"
-"brew-cask:quicklookase" = "latest"
 "brew-cask:reqable" = "latest"
 "brew-cask:stats" = "latest"
 "brew-cask:sublime-text" = "latest"
@@ -86,8 +84,6 @@ three_finger_drag = true
 AppleShowAllExtensions = true
 # false = 关闭“自然滚动”（传统滚轮方向）
 "com.apple.swipescrolldirection" = false
-# false = 关闭“用力点按与触感反馈”
-"com.apple.trackpad.forceClick" = false
 
 [bootstrap.settings.macos.defaults."com.apple.dock"]
 showMissionControlGestureEnabled = true
