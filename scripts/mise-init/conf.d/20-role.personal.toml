@@ -20,10 +20,8 @@ HF_ENDPOINT = "https://hf-mirror.com"
 "brew-cask:xcodes-app" = "latest"
 
 [tools]
-"pypi:frida-tools" = "latest"
+"pypi:frida-tools" = "13.7.1"
 "go:github.com/wailsapp/wails/v3/cmd/wails3" = "3.0.0-beta.25"
-"npm:defuddle" = "latest"
-"npm:knap" = "latest"
 
 # ── 个人 Mac 用户常驻服务示例（按需取消注释启用） ─────────────────────────────
 # 1) 跨平台用户服务（macOS 自动生成 ~/Library/LaunchAgents/dev.mise.<name>.plist）:

@@ -157,12 +157,14 @@
 
 | 层级 | `[tools]`（`mise` 托管） | `[bootstrap.packages]`（系统包 / Cask） | `[bootstrap.services]` |
 | :--- | :--- | :--- | :--- |
-| **`00-base`** | `node` (`lts`), `pnpm`, `yarn`, `typescript`, `tsx`, `eslint`, `prettier`, `ctx7`, `python`, `uv`, `ruff`, `go`, `gopls`, `goimports`, `staticcheck`, `bun`, `deno`, `jq`, `yq`, `xh`, `bat`, `fd`, `ripgrep`, `fzf`, `dust`, `duf`, `delta`, `hunk`, `lazygit`, `gh`, `gibo`, `zoxide`, `atuin`, `neovim`, `direnv`, `shellcheck`, `shfmt`, `fastfetch`, `glow`, `yazi`, `herdr`, `usage` | — | — |
-| **`10-os.mac`** | `opencli` (`npm:@jackwener/opencli`), `opencli-mcp` (`npm:opencli-mcp`) | `brew`: `btop`, `eza`, `git-lfs`, `tree`, `wget`, `adembc/tap/lazyssh`<br>`brew-cask`: `dbeaver-community`, `drawio`, `font-comic-shanns-mono-nerd-font`, `font-lxgw-wenkai`, `ghostty`, `iina`, `jetbrains-toolbox`, `maccy`, `markdown-preview`, `mos`, `quicklook-video`, `reqable`, `stats`, `sublime-text`, `typora` | — |
-| **`10-os.linux`** | `eza`, `btop`, `carapace`, `starship`, `dlv`, `air` | `apt`: 编译链 (`build-essential`, `cmake`, `pkg-config`, `lib*-dev`), 基础与网络排障 (`curl`, `wget`, `git`, `tmux`, `vim`, `htop`, `ncdu`, `rsync`, `iproute2`, `dnsutils`, `strace`, `mtr-tiny`, `ruby`, `unattended-upgrades` 等) | `unattended-upgrades` (`running`, `enabled`) |
-| **`20-role.personal`** | `pypi:frida-tools`, `wails3` (`3.0.0-beta.25`), `npm:defuddle`, `npm:knap` | `brew`: `hf`, `tiger-vnc`, `yt-dlp`<br>`brew-cask`: `android-platform-tools`, `crisp`, `homebrew-app`, `jlcodes99/cockpit-tools/cockpit-tools`, `xcodes-app` | 预留用户服务与 `launchd` 模板 |
-| **`20-role.work`** | `npm:@schpet/linear-cli` | 预留办公 Cask 槽位 | 预留内网代理服务槽位 |
+| **`00-base`** | `node` (`24.22.1`), `pnpm` (`12.23.0`), `yarn` (`4.19.0`), `typescript`, `tsx`, `eslint`, `prettier`, `ctx7`, `python` (`3.15.1`), `uv` (`0.13.9`), `ruff` (`0.17.6`), `go` (`1.27.3`), `gopls` (`0.24.0`), `goimports` (`0.53.0`), `staticcheck` (`2026.2.2`), `bun` (`1.4.5`), `deno` (`2.9.8`), `jq`, `yq`, `xh`, `bat`, `fd`, `ripgrep`, `fzf`, `dust`, `duf`, `delta`, `hunk`, `lazygit`, `gh`, `gibo`, `zoxide`, `atuin`, `neovim` (`0.12.6`), `direnv`, `shellcheck`, `shfmt`, `fastfetch`, `glow`, `yazi`, `herdr`, `usage` | — | — |
+| **`10-os.mac`** | `opencli` (`npm:@jackwener/opencli`), `opencli-mcp` (`npm:opencli-mcp`), `npm:defuddle`, `npm:knap`, `npm:@schpet/linear-cli` | `brew`: `btop`, `eza`, `git-lfs`, `tree`, `wget`, `adembc/tap/lazyssh`<br>`brew-cask`: `crisp`, `dbeaver-community`, `drawio`, `font-comic-shanns-mono-nerd-font`, `font-lxgw-wenkai`, `ghostty`, `homebrew-app`, `iina`, `jetbrains-toolbox`, `maccy`, `markdown-preview`, `mos`, `quicklook-video`, `reqable`, `stats`, `sublime-text`, `typora` | — |
+| **`10-os.linux`** | `eza`, `btop`, `carapace`, `starship`, `dlv` (`1.27.2`), `air` (`1.67.4`) | `apt`: 编译链 (`build-essential`, `cmake`, `pkg-config`, `lib*-dev`), 基础与网络排障 (`curl`, `wget`, `git`, `tmux`, `vim`, `htop`, `ncdu`, `rsync`, `iproute2`, `dnsutils`, `strace`, `mtr-tiny`, `ruby`, `unattended-upgrades` 等) | `unattended-upgrades` (`running`, `enabled`) |
+| **`20-role.personal`** | `pypi:frida-tools` (`13.7.1`), `wails3` (`3.0.0-beta.25`) | `brew`: `hf`, `tiger-vnc`, `yt-dlp`<br>`brew-cask`: `android-platform-tools`, `jlcodes99/cockpit-tools/cockpit-tools`, `xcodes-app` | 预留用户服务与 `launchd` 模板 |
+| **`20-role.work`** | — | 预留办公 Cask 槽位 | 预留内网代理服务槽位 |
 | **`20-role.server`** | `yt-dlp` | — | `ssh` (`running`, `enabled`)；预留 `systemd --user` 模板 |
+
+> 注：表中标出具体版本号的为重型运行时与大体积工具链，已锁定精确版本以防 `mise run update` 频繁拉取大包；其余轻量 CLI 保持 `latest`。
 
 ### macOS 官方直装清单（`bootstrap-extras.sh`，个人 Mac 与公司 Mac 共用）
 

@@ -73,8 +73,8 @@ login_shell = "/bin/bash"
 btop = "latest"
 carapace = "latest"
 starship = "latest"
-"go:github.com/go-delve/delve/cmd/dlv" = "latest"
-"aqua:air-verse/air" = "latest"
+"go:github.com/go-delve/delve/cmd/dlv" = "1.27.2"
+"aqua:air-verse/air" = "1.67.4"
 
 [dotfiles]
 "~/.bashrc.generated" = { source = "../dotfiles/linux/bashrc.generated", mode = "symlink" }

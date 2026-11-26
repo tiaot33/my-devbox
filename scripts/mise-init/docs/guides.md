@@ -49,11 +49,12 @@
   ```bash
   mise run sync
   ```
-- **升级 `mise` 自身、仓库配置、Homebrew/APT 包以及所有全局工具链**：
+- **升级 `mise` 自身、仓库配置、Homebrew/APT 包以及所有未锁版本的全局工具**（已在 `conf.d/*.toml` 锁死精确版本的 `go`/`node`/`python` 等重型运行时不会被重下）：
   ```bash
   mise run update
   ```
-- **只升级某一个工具（如 `claude`）**：
+- **按需升级某个已锁精确版本的重型运行时（如 `go`）**：先查最新版本 `mise latest go`，修改对应 `conf.d/*.toml` 中的版本号后再执行 `mise install go`。
+- **只升级某一个 `latest` 工具（如 `claude`）**：
   ```bash
   mise upgrade claude
   ```
