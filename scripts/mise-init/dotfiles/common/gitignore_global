@@ -1,0 +1,37 @@
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+*.swp
+*.swo
+*~
+*.tmp
+*.bak
+
+# Environments & secrets
+.env
+.env.*
+!.env.example
+.envrc
+.venv
+venv/
+
+# AI / Agent local state
+**/.claude/settings.local.json
+CLAUDE.local.md
+skills-lock.json
+.dsh-worktrees
+
+# Language caches & build artifacts
+__pycache__/
+*.py[codz]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+
+# Editor workspace noise
+.idea/
+.VSCodeCounter
+*.vsix

@@ -1,0 +1,9 @@
+# 启用 conf.d 环境后缀匹配（如 10-os.mac.toml 仅在 mac 环境生效）
+env_conf_d = true
+
+# 三大场景 = OS 层 × 角色层 正交组合
+# 首次装机执行 `mise -E <场景> bootstrap ... --save-env` 后会自动写入本机 miserc.local.toml
+[env_sets]
+mac-personal = ["mac", "personal"]  # 个人 Mac
+mac-work     = ["mac", "work"]      # 公司 Mac
+linux-server = ["linux", "server"]  # Linux 开发服务器

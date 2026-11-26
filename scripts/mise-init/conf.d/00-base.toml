@@ -1,0 +1,135 @@
+# 全场景公共基线（个人 Mac / 公司 Mac / Linux 开发服务器共用）
+# 单机临时工具请用 `mise use -g <tool>`，会写入被 gitignore 的 ~/.config/mise/config.toml
+
+min_version = { hard = "2026.10.0" }
+
+[settings]
+lockfile = false
+minimum_release_age = "0s"
+
+[settings.npm]
+shell_out = true
+
+# Coding agent 短名映射（方便 `mise use -g omp kimi`）
+[tool_alias]
+omp = "github:can1357/oh-my-pi"
+kimi = "npm:@moonshot-ai/kimi-code"
+
+# 默认模板变量（由 20-role.*.toml 按场景覆盖）
+[vars]
+git_name = "tiaot33"
+git_email = "41857387+tiaot33@users.noreply.github.com"
+git_signingkey = ""
+git_https_insteadof_ssh = "false"
+
+# npm / pnpm / Yarn v4 镜像源（三端共用；公司内网若有私服可在 20-role.work.toml 覆盖）
+[env]
+npm_config_registry = "https://registry.npmmirror.com"
+YARN_NPM_REGISTRY_SERVER = "https://registry.npmmirror.com"
+
+# ── 跨平台公共 CLI 与语言工具链（三端统一由 mise 管理，不再在 brew/apt 重复维护） ──
+
+[tools]
+usage = "latest"
+jq = "latest"
+yq = "latest"
+xh = "latest"
+bat = "latest"
+fd = "latest"
+ripgrep = "latest"
+fzf = "latest"
+dust = "latest"
+"aqua:muesli/duf" = "latest"
+delta = "latest"
+hunk = "latest"
+lazygit = "latest"
+gh = "latest"
+"aqua:simonwhitaker/gibo" = "latest"
+zoxide = "latest"
+atuin = "latest"
+neovim = "latest"
+direnv = "latest"
+shellcheck = "latest"
+shfmt = "latest"
+fastfetch = "latest"
+glow = "latest"
+yazi = "latest"
+herdr = "latest"
+
+# 语言运行时与通用工具
+node = "lts"
+pnpm = "latest"
+yarn = "latest"
+"npm:typescript" = "latest"
+"npm:tsx" = "latest"
+"npm:eslint" = "latest"
+"npm:prettier" = "latest"
+"npm:ctx7" = "latest"
+python = "latest"
+uv = "latest"
+ruff = "latest"
+go = "latest"
+"go:golang.org/x/tools/gopls" = "latest"
+"go:golang.org/x/tools/cmd/goimports" = "latest"
+"aqua:dominikh/go-tools/staticcheck" = "latest"
+bun = "latest"
+deno = "latest"
+
+# ── 跨平台公共 Dotfiles 与软件配置 ────────────────────────────────────────────
+
+[dotfiles]
+"~/.gitconfig" = { source = "../dotfiles/common/gitconfig.tmpl", mode = "template" }
+"~/.npmrc/registry" = { line = "registry=https://registry.npmmirror.com" }
+"~/.gitignore_global" = { source = "../dotfiles/common/gitignore_global", mode = "symlink" }
+"~/.editorconfig" = { source = "../dotfiles/common/editorconfig", mode = "symlink" }
+"~/.tmux.conf" = { source = "../dotfiles/common/tmux.conf", mode = "symlink" }
+"~/.vimrc" = { source = "../dotfiles/common/vimrc", mode = "symlink" }
+"~/.config/shell/aliases.sh" = { source = "../dotfiles/common/shell/aliases.sh", mode = "symlink" }
+"~/.atuin/config.toml" = { source = "../dotfiles/common/atuin/config.toml", mode = "symlink" }
+"~/.config/lazygit/config.yml" = { source = "../dotfiles/common/lazygit/config.yml", mode = "symlink" }
+
+# ── 公共运维任务（`mise run sync` / `mise run update` / `mise run doctor`） ───
+
+[tasks.bootstrap]
+description = "初始化本地私有占位文件、macOS 原生自更新桌面应用及 Linux 补充组件"
+run = 'bash "${MISE_CONFIG_DIR:-$HOME/.config/mise}/bootstrap-extras.sh"'
+
+[tasks.doctor]
+description = "检查 mise 健康状态与当前场景 bootstrap 缺项"
+dir = "{{cwd}}"
+run = '''
+#!/usr/bin/env bash
+set -euo pipefail
+export PATH="/opt/homebrew/Library/Homebrew/vendor/portable-ruby/current/bin:/usr/local/Homebrew/Library/Homebrew/vendor/portable-ruby/current/bin:$PATH"
+rc=0
+mise doctor || rc=1
+mise bootstrap status --missing || rc=1
+exit "$rc"
+'''
+
+[tasks.sync]
+description = "拉取配置仓库更新并对齐本机 bootstrap 状态"
+dir = "{{cwd}}"
+run = '''
+#!/usr/bin/env bash
+set -euo pipefail
+export PATH="/opt/homebrew/Library/Homebrew/vendor/portable-ruby/current/bin:/usr/local/Homebrew/Library/Homebrew/vendor/portable-ruby/current/bin:$PATH"
+cfg_dir="${MISE_CONFIG_DIR:-$HOME/.config/mise}"
+if [ -L "$cfg_dir" ]; then
+  real_dir="$(cd "$cfg_dir" && pwd -P)"
+  if git_root="$(git -C "$real_dir" rev-parse --show-toplevel 2>/dev/null)"; then
+    git -C "$git_root" pull --ff-only
+  fi
+fi
+mise bootstrap --yes --update
+'''
+
+[tasks.update]
+description = "升级 mise 自身、仓库配置、系统包与全局工具链"
+dir = "{{cwd}}"
+run = '''
+#!/usr/bin/env bash
+set -euo pipefail
+export PATH="/opt/homebrew/Library/Homebrew/vendor/portable-ruby/current/bin:/usr/local/Homebrew/Library/Homebrew/vendor/portable-ruby/current/bin:$PATH"
+mise bootstrap --yes --self-update --update --upgrade
+'''

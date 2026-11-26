@@ -1,0 +1,91 @@
+# 由 scripts/mise-init 的 template 自动渲染生成，请勿直接覆盖此文件。
+# 本机临时覆盖或涉密仓库规则可写入 ~/.gitconfig.local（末尾自动 include）。
+
+[user]
+	name = {{ vars.git_name }}
+	email = {{ vars.git_email }}
+{% if vars.git_signingkey != "" %}
+	signingkey = {{ vars.git_signingkey }}
+
+[commit]
+	gpgsign = true
+{% endif %}
+
+[init]
+	defaultBranch = main
+
+[color]
+	ui = auto
+
+[core]
+	editor = nvim
+	excludesfile = ~/.gitignore_global
+	pager = delta
+
+[interactive]
+	diffFilter = delta --color-only
+
+[delta]
+	navigate = true
+	side-by-side = true
+
+[pull]
+	rebase = false
+
+[fetch]
+	prune = true
+
+[rerere]
+	enabled = true
+
+[diff]
+	algorithm = histogram
+
+[merge]
+	conflictstyle = zdiff3
+
+[push]
+	autoSetupRemote = true
+
+[column]
+	ui = auto
+
+[help]
+	autocorrect = 1
+
+[rebase]
+	autosquash = true
+	autostash = true
+
+[tag]
+	sort = version:refname
+
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+{% if vars.git_https_insteadof_ssh == "true" %}
+
+[url "https://github.com/"]
+	insteadOf = ssh://git@github.com/
+	insteadOf = ssh://git@github.com
+	insteadOf = git@github.com:
+	insteadOf = git://github.com/
+	insteadOf = git+ssh://git@github.com/
+
+[url "https://gitlab.com/"]
+	insteadOf = ssh://git@gitlab.com/
+	insteadOf = git@gitlab.com:
+	insteadOf = git://gitlab.com/
+	insteadOf = git+ssh://git@gitlab.com/
+
+[url "https://bitbucket.org/"]
+	insteadOf = ssh://git@bitbucket.org/
+	insteadOf = git@bitbucket.org:
+	insteadOf = git://bitbucket.org/
+	insteadOf = git+ssh://git@bitbucket.org/
+{% endif %}
+
+[include]
+	path = ~/.gitconfig.local

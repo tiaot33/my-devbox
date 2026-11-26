@@ -1,0 +1,43 @@
+# 场景层：Linux 无头开发服务器（叠加在 00-base.toml + 10-os.linux.toml 之上）
+
+[vars]
+git_name = "tiaot33"
+git_email = "41857387+tiaot33@users.noreply.github.com"
+git_https_insteadof_ssh = "false"
+
+[tools]
+yt-dlp = "latest"
+
+# ── Linux 开发服务器常驻服务 ──────────────────────────────────────────────────
+
+# 确保 SSH 守护进程开机自启且处于运行态
+[bootstrap.services.ssh]
+enabled = true
+state = "running"
+
+# 跨平台用户级守护服务示例（systemd --user，装完 [tools] 后自动拉起）:
+# 注意：dotfiles/common/atuin/config.toml 默认已开启 daemon.autostart = true 自动托管；
+# 若需改由 systemd 接管，请先将 daemon.autostart 设为 false 并执行 `atuin daemon stop`，再启用下方配置：
+# [bootstrap.services.atuin-daemon]
+# scope = "user"
+# command = "atuin daemon start"
+# requires_tools = true
+# enabled = true
+# state = "running"
+
+# 自定义 systemd user unit 高级参数示例（写入 ~/.config/systemd/user/）:
+# [bootstrap.linux.systemd.units."dev-tunnel.service"]
+# content = '''
+# [Unit]
+# Description=Dev Tunnel
+# After=network-online.target
+#
+# [Service]
+# ExecStart=%h/.local/bin/dev-tunnel
+# Restart=on-failure
+#
+# [Install]
+# WantedBy=default.target
+# '''
+# enabled = true
+# state = "running"

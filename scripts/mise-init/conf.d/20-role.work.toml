@@ -1,0 +1,21 @@
+# 场景层：公司 Mac（叠加在 00-base.toml + 10-os.mac.toml 之上）
+# 配合 `mise bootstrap --prompt-vars` 交互式输入企业邮箱，答案仅保存在本机 $MISE_STATE_DIR，不入公开 Git 仓库
+
+[vars]
+git_name = { default = "tiaot33", prompt = "公司 Git 用户名 (user.name)" }
+git_email = { default = "work@company.local", prompt = "公司 Git 邮箱 (user.email)" }
+git_https_insteadof_ssh = "false"
+
+[tools]
+"npm:@schpet/linear-cli" = "latest"
+
+[bootstrap.packages]
+# 按需添加办公专属 Cask（例如 orbstack / slack / 企业通讯客户端）:
+# "brew-cask:orbstack" = "latest"
+
+# ── 公司 Mac 常驻服务槽位（内网代理 / 隧道守护进程等，按需启用） ─────────────
+# [bootstrap.services.corp-proxy]
+# scope = "user"
+# command = "~/.local/bin/corp-proxy"
+# enabled = true
+# state = "running"

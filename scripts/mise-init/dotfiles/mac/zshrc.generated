@@ -1,0 +1,102 @@
+# ~/.zshrc.generated — 由 scripts/mise-init 统一管理（macOS 专属）
+# 请勿直接修改本文件；单机个性化请写入 ~/.config/shell/local.sh，密钥写入 ~/.config/shell/secrets.sh
+
+# ── Homebrew 镜像源与基础 PATH（兼容 Apple Silicon 与 Intel Mac） ────────────
+
+export HOMEBREW_API_DOMAIN="${HOMEBREW_API_DOMAIN:-https://mirrors.tuna.tsinghua.edu.cn/homebrew-bottles/api}"
+export HOMEBREW_BOTTLE_DOMAIN="${HOMEBREW_BOTTLE_DOMAIN:-https://mirrors.tuna.tsinghua.edu.cn/homebrew-bottles}"
+export HOMEBREW_BREW_GIT_REMOTE="${HOMEBREW_BREW_GIT_REMOTE:-https://mirrors.tuna.tsinghua.edu.cn/git/homebrew/brew.git}"
+export HOMEBREW_CORE_GIT_REMOTE="${HOMEBREW_CORE_GIT_REMOTE:-https://mirrors.tuna.tsinghua.edu.cn/git/homebrew/homebrew-core.git}"
+export HOMEBREW_PIP_INDEX_URL="${HOMEBREW_PIP_INDEX_URL:-https://pypi.tuna.tsinghua.edu.cn/simple}"
+
+if [[ -z ${HOMEBREW_PREFIX:-} ]]; then
+  if [[ -x /opt/homebrew/bin/brew ]]; then
+    eval "$(/opt/homebrew/bin/brew shellenv zsh)"
+  elif [[ -x /usr/local/bin/brew ]]; then
+    eval "$(/usr/local/bin/brew shellenv zsh)"
+  fi
+fi
+
+path=("$HOME/.local/bin" $path)
+[[ -d "/opt/homebrew/Library/Homebrew/vendor/portable-ruby/current/bin" ]] && path+=("/opt/homebrew/Library/Homebrew/vendor/portable-ruby/current/bin")
+[[ -d "/usr/local/Homebrew/Library/Homebrew/vendor/portable-ruby/current/bin" ]] && path+=("/usr/local/Homebrew/Library/Homebrew/vendor/portable-ruby/current/bin")
+[[ -d "$HOME/.lmstudio/bin" ]] && path+=("$HOME/.lmstudio/bin")
+[[ -d "$HOME/.mtplx/bin" ]]    && path=("$HOME/.mtplx/bin" $path)
+[[ -d "$HOME/.grok/completions/zsh" ]] && fpath=("$HOME/.grok/completions/zsh" $fpath)
+typeset -U path PATH fpath
+
+# 先激活 mise，确保 zoxide / eza / bat / opencli 等工具已在 PATH 中
+if (( $+commands[mise] )); then
+  eval "$(mise activate zsh)"
+fi
+
+# ── Zinit 插件管理器与 Turbo 插件加载 ────────────────────────────────────────
+
+if [[ ! -f $HOME/.local/share/zinit/zinit.git/zinit.zsh ]]; then
+  print -P "%F{33} %F{220}Installing %F{33}ZDHARMA-CONTINUUM%F{220} Initiative Plugin Manager (%F{33}zdharma-continuum/zinit%F{220})…%f"
+  command mkdir -p "$HOME/.local/share/zinit" && command chmod g-rwX "$HOME/.local/share/zinit"
+  command git clone https://github.com/zdharma-continuum/zinit "$HOME/.local/share/zinit/zinit.git" && \
+    print -P "%F{33} %F{34}Installation successful.%f%b" || \
+    print -P "%F{160} The clone has failed.%f%b"
+fi
+
+source "$HOME/.local/share/zinit/zinit.git/zinit.zsh"
+autoload -Uz _zinit
+(( ${+_comps} )) && _comps[zinit]=_zinit
+
+zinit wait lucid light-mode for \
+  atinit'
+    zicompinit
+    zicdreplay
+    if (( $+commands[opencli] )); then
+      eval "$(opencli completion zsh 2>/dev/null)"
+    fi
+  ' \
+    Aloxaf/fzf-tab \
+    zdharma-continuum/fast-syntax-highlighting \
+  atload"_zsh_autosuggest_start" \
+    zsh-users/zsh-autosuggestions \
+  blockf atpull'zinit creinstall -q .' \
+    zsh-users/zsh-completions \
+  atload'
+    bindkey "^[[A" history-substring-search-up
+    bindkey "^[[B" history-substring-search-down
+  ' \
+    zsh-users/zsh-history-substring-search
+
+# ── Theme: robbyrussell (OMZ snippet) ───────────────────────────────────────
+
+zstyle ':omz:alpha:lib:git' async-prompt no
+setopt promptsubst
+zinit ice lucid
+zinit snippet OMZL::git.zsh
+zinit ice lucid
+zinit snippet OMZL::prompt_info_functions.zsh
+zinit ice lucid
+zinit snippet OMZT::robbyrussell
+
+# ── 工具集成与公共别名 / 私有扩展 ───────────────────────────────────────────
+
+if (( $+commands[nvim] )); then
+  export EDITOR=nvim
+  export VISUAL=nvim
+fi
+
+if (( $+commands[zoxide] )); then
+  eval "$(zoxide init zsh)"
+  alias cd="z"
+fi
+
+if (( $+commands[direnv] )); then
+  eval "$(direnv hook zsh)"
+fi
+
+if (( $+commands[atuin] )); then
+  eval "$(atuin init zsh --disable-up-arrow)"
+  ZSH_AUTOSUGGEST_STRATEGY=(atuin history)
+fi
+
+[[ -f "$HOME/.config/shell/aliases.sh" ]]   && source "$HOME/.config/shell/aliases.sh"
+[[ -f "$HOME/.config/shell/functions.sh" ]] && source "$HOME/.config/shell/functions.sh"
+[[ -f "$HOME/.config/shell/local.sh" ]]     && source "$HOME/.config/shell/local.sh"
+[[ -f "$HOME/.config/shell/secrets.sh" ]]   && source "$HOME/.config/shell/secrets.sh"

@@ -1,0 +1,14 @@
+# 本机通过 `mise use -g` 安装的全局工具（如 coding agents、临时 CLI）
+/config.toml
+/config.local.toml
+
+# 本机通过 `mise -E <profile> bootstrap --save-env` 持久化的场景身份
+/miserc.local.toml
+
+# 本机私有覆盖片段（不入库）
+conf.d/*.local.toml
+
+# 备份与锁文件
+*.bak*
+backups/
+mise.lock

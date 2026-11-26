@@ -1,0 +1,44 @@
+# 场景层：个人 Mac（叠加在 00-base.toml + 10-os.mac.toml 之上）
+
+[vars]
+git_name = "tiaot33"
+git_email = "41857387+tiaot33@users.noreply.github.com"
+git_https_insteadof_ssh = "true"
+
+[env]
+HF_ENDPOINT = "https://hf-mirror.com"
+
+[bootstrap.brew.taps]
+"jlcodes99/cockpit-tools" = "https://github.com/jlcodes99/cockpit-tools"
+
+[bootstrap.packages]
+"brew:hf" = "latest"
+"brew:tiger-vnc" = "latest"
+"brew:yt-dlp" = "latest"
+"brew-cask:android-platform-tools" = "latest"
+"brew-cask:crisp" = "latest"
+"brew-cask:homebrew-app" = "latest"
+"brew-cask:jlcodes99/cockpit-tools/cockpit-tools" = "latest"
+"brew-cask:xcodes-app" = "latest"
+
+[tools]
+"pypi:frida-tools" = "latest"
+"go:github.com/wailsapp/wails/v3/cmd/wails3" = "3.0.0-beta.25"
+"npm:defuddle" = "latest"
+"npm:knap" = "latest"
+
+# ── 个人 Mac 用户常驻服务示例（按需取消注释启用） ─────────────────────────────
+# 1) 跨平台用户服务（macOS 自动生成 ~/Library/LaunchAgents/dev.mise.<name>.plist）:
+# [bootstrap.services.my-agent]
+# scope = "user"
+# command = "opencli-mcp --serve"
+# requires_tools = true
+# enabled = true
+# state = "running"
+#
+# 2) macOS 原生 LaunchAgent（若应用本身未自带 plist 时启用）:
+# [bootstrap.macos.launchd.agents.cua-driver]
+# program = "/Applications/CuaDriver.app/Contents/MacOS/cua-driver"
+# args = ["serve"]
+# run_at_load = true
+# keep_alive = true

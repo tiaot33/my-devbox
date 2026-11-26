@@ -1,0 +1,40 @@
+# ~/.config/lazygit/config.yml — 由 scripts/mise-init 统一管理
+
+gui:
+  language: zh-CN
+  nerdFontsVersion: "3"
+  mouseEvents: true
+  timeFormat: "2006-01-02"
+  shortTimeFormat: "15:04"
+  theme:
+    activeBorderColor:
+      - green
+      - bold
+    inactiveBorderColor:
+      - default
+    selectedLineBgColor:
+      - blue
+    cherryPickedCommitBgColor:
+      - cyan
+    cherryPickedCommitFgColor:
+      - blue
+    unstagedChangesColor:
+      - red
+    defaultFgColor:
+      - default
+    searchingActiveBorderColor:
+      - cyan
+
+git:
+  diffRenderers:
+    - type: rawGit
+  commit:
+    signOff: false
+  log:
+    order: "topo-order"
+    showGraph: "when-maximised"
+
+confirmOnQuit: false
+notARepository: "prompt"
+update:
+  method: never
